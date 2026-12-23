@@ -5,7 +5,7 @@
   "release_status": "stable",
   "publication_gate": "rc",
   "generated_from_commit": "a0445ad732c7fe65cb3a510a613910e88e4b82d0",
-  "source": "hcloudlab/Hrules-core",
+  "source": "jun793996-ship-it/Hrules",
   "artifacts": [
     {
       "path": "mihomo/editions/hrules-standard.js",
