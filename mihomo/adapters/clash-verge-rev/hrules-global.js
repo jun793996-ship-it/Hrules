@@ -137,20 +137,74 @@ function main(config) {
   };
 
   const providers = Object.assign({}, config["rule-providers"] || {});
+  const bmBase = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash";
+  const bmDefs = [
+    ["bm-lan","Lan/Lan"],
+    ["bm-openai","OpenAI/OpenAI"],
+    ["bm-claude","Claude/Claude"],
+    ["bm-anthropic","Anthropic/Anthropic"],
+    ["bm-gemini","Gemini/Gemini"],
+    ["bm-bardai","BardAI/BardAI"],
+    ["bm-copilot","Copilot/Copilot"],
+    ["bm-cryptocurrency","Cryptocurrency/Cryptocurrency"],
+    ["bm-crypto","Crypto/Crypto"],
+    ["bm-binance","Binance/Binance"],
+    ["bm-okx","OKX/OKX"],
+    ["bm-paypal","PayPal/PayPal"],
+    ["bm-stripe","Stripe/Stripe"],
+    ["bm-netflix","Netflix/Netflix"],
+    ["bm-disney","Disney/Disney"],
+    ["bm-primevideo","PrimeVideo/PrimeVideo"],
+    ["bm-amazonprimevideo","AmazonPrimeVideo/AmazonPrimeVideo"],
+    ["bm-spotify","Spotify/Spotify"],
+    ["bm-hbo","HBO/HBO"],
+    ["bm-hulu","Hulu/Hulu"],
+    ["bm-youtube","YouTube/YouTube"],
+    ["bm-youtubemusic","YouTubeMusic/YouTubeMusic"],
+    ["bm-google","Google/Google"],
+    ["bm-googledrive","GoogleDrive/GoogleDrive"],
+    ["bm-googleearth","GoogleEarth/GoogleEarth"],
+    ["bm-googlefcm","GoogleFCM/GoogleFCM"],
+    ["bm-googlesearch","GoogleSearch/GoogleSearch"],
+    ["bm-googlevoice","GoogleVoice/GoogleVoice"],
+    ["bm-telegram","Telegram/Telegram"],
+    ["bm-telegramnl","TelegramNL/TelegramNL"],
+    ["bm-telegramsg","TelegramSG/TelegramSG"],
+    ["bm-telegramus","TelegramUS/TelegramUS"],
+    ["bm-apple","Apple/Apple"],
+    ["bm-applemedia","AppleMedia/AppleMedia"],
+    ["bm-applemusic","AppleMusic/AppleMusic"],
+    ["bm-appletv","AppleTV/AppleTV"],
+    ["bm-appledev","AppleDev/AppleDev"],
+    ["bm-applemail","AppleMail/AppleMail"],
+    ["bm-applenews","AppleNews/AppleNews"],
+    ["bm-icloud","iCloud/iCloud"],
+    ["bm-icloudprivaterelay","iCloudPrivateRelay/iCloudPrivateRelay"],
+    ["bm-appleproxy","AppleProxy/AppleProxy"],
+    ["bm-tiktok","TikTok/TikTok"],
+    ["bm-instagram","Instagram/Instagram"],
+    ["bm-facebook","Facebook/Facebook"],
+    ["bm-whatsapp","Whatsapp/Whatsapp"],
+    ["bm-twitter","Twitter/Twitter"],
+    ["bm-discord","Discord/Discord"],
+    ["bm-reddit","Reddit/Reddit"],
+    ["bm-github","GitHub/GitHub"],
+    ["bm-twitch","Twitch/Twitch"],
+    ["bm-chinamax-classical-no-resolve","ChinaMax/ChinaMax_Classical_No_Resolve"]
+  ];
+  for (const [key,p] of bmDefs) {
+    providers[key]={type:"http",behavior:"classical",format:"yaml",url:bmBase+"/"+p+".yaml",path:"./providers/"+key+".yaml",interval:21600,proxy:infraGroup};
+  }
   const defs = [
-    ["hrules-private-direct","private_direct"],["hrules-network-test","network_test"],
-    ["hrules-sensitive-ai","sensitive_ai"],["hrules-crypto-account","crypto_account"],
-    ["hrules-us-banking-account","us_banking_account"],["hrules-brokerage-account","brokerage_account"],
-    ["hrules-financial-account","financial_account"],["hrules-telegram","telegram"],
-    ["hrules-general-ai","general_ai"],["hrules-youtube-media","youtube_media"],["hrules-google-play","google_play"],["hrules-google","google"],
-    ["hrules-streaming-media","streaming_media"],["hrules-mainstream-proxy","mainstream_proxy"],
-    ["hrules-apple-global","apple_global"],["hrules-apple-intelligence-route","apple_intelligence_route"],
-    ["hrules-apple-private-relay-route","apple_private_relay_route"],["hrules-cn-direct","cn_direct"]
+    ["hrules-network-test","network_test"],
+    ["hrules-us-banking-account","us_banking_account"],
+    ["hrules-brokerage-account","brokerage_account"],
+    ["hrules-google-play","google_play"],
+    ["hrules-apple-intelligence-route","apple_intelligence_route"]
   ];
   for (const [key,id] of defs) {
     providers[key]={type:"http",behavior:"classical",format:"yaml",url:providerBase+"/"+id+".yaml",path:"./providers/"+id+".yaml",interval:21600,proxy:infraGroup};
   }
-  providers["hrules-cn-ip"]={type:"http",behavior:"ipcidr",format:"mrs",url:"https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs",path:"./providers/hrules-cn-ip.mrs",interval:21600,proxy:infraGroup};
   config["rule-providers"]=providers;
 
   // Sniff only to recover destination metadata; never rewrite the destination.
@@ -167,31 +221,73 @@ function main(config) {
   config.hosts=Object.assign({},config.hosts||{},{
     "hrules-seed.invalid":"127.0.0.1"
   });
-  const r=["RULE-SET,hrules-private-direct,DIRECT,no-resolve","RULE-SET,hrules-cn-direct,DIRECT"];
+  const r=["RULE-SET,bm-lan,DIRECT,no-resolve","RULE-SET,bm-chinamax-classical-no-resolve,DIRECT"];
   r.push("RULE-SET,hrules-network-test,🤖 AI 服务 [场景]");
-  r.push("RULE-SET,hrules-sensitive-ai,🤖 AI 服务 [场景]");
-  r.push("RULE-SET,hrules-general-ai,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-openai,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-claude,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-anthropic,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-gemini,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-bardai,🤖 AI 服务 [场景]");
+  r.push("RULE-SET,bm-copilot,🤖 AI 服务 [场景]");
   r.push("RULE-SET,hrules-apple-intelligence-route,🤖 AI 服务 [场景]");
   if (fine) {
-    r.push("RULE-SET,hrules-crypto-account,💰 虚拟货币 [场景]");
+    r.push("RULE-SET,bm-cryptocurrency,💰 虚拟货币 [场景]");
+    r.push("RULE-SET,bm-crypto,💰 虚拟货币 [场景]");
+    r.push("RULE-SET,bm-binance,💰 虚拟货币 [场景]");
+    r.push("RULE-SET,bm-okx,💰 虚拟货币 [场景]");
     r.push("RULE-SET,hrules-us-banking-account,🏦 银行服务 [场景]");
     r.push("RULE-SET,hrules-brokerage-account,📈 证券 / 券商 [场景]");
-    r.push("RULE-SET,hrules-financial-account,💳 支付 / 跨境金融 [场景]");
+    r.push("RULE-SET,bm-paypal,💳 支付 / 跨境金融 [场景]");
+    r.push("RULE-SET,bm-stripe,💳 支付 / 跨境金融 [场景]");
   } else {
-    r.push("RULE-SET,hrules-crypto-account,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-cryptocurrency,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-crypto,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-binance,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-okx,💳 金融服务 [场景]");
     r.push("RULE-SET,hrules-us-banking-account,💳 金融服务 [场景]");
     r.push("RULE-SET,hrules-brokerage-account,💳 金融服务 [场景]");
-    r.push("RULE-SET,hrules-financial-account,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-paypal,💳 金融服务 [场景]");
+    r.push("RULE-SET,bm-stripe,💳 金融服务 [场景]");
   }
-  r.push("RULE-SET,hrules-streaming-media,📺 流媒体 [场景]");
-  r.push("RULE-SET,hrules-youtube-media,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-netflix,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-disney,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-primevideo,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-amazonprimevideo,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-spotify,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-hbo,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-hulu,📺 流媒体 [场景]");
+  r.push("RULE-SET,bm-youtube,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-youtubemusic,🌐 海外应用 [场景]");
   r.push("RULE-SET,hrules-google-play,🌐 海外应用 [场景]");
-  r.push("RULE-SET,hrules-google,🌐 海外应用 [场景]");
-  r.push("RULE-SET,hrules-telegram,🌐 海外应用 [场景],no-resolve");
-  r.push("RULE-SET,hrules-apple-private-relay-route,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
-  r.push("RULE-SET,hrules-apple-global,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
-  r.push("RULE-SET,hrules-mainstream-proxy,🌐 海外应用 [场景]");
-  r.push("RULE-SET,hrules-cn-ip,DIRECT,no-resolve");
+  r.push("RULE-SET,bm-google,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-googledrive,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-googleearth,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-googlefcm,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-googlesearch,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-googlevoice,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-telegram,🌐 海外应用 [场景],no-resolve");
+  r.push("RULE-SET,bm-telegramnl,🌐 海外应用 [场景],no-resolve");
+  r.push("RULE-SET,bm-telegramsg,🌐 海外应用 [场景],no-resolve");
+  r.push("RULE-SET,bm-telegramus,🌐 海外应用 [场景],no-resolve");
+  r.push("RULE-SET,bm-icloudprivaterelay,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-appleproxy,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-apple,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-applemedia,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-applemusic,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-appletv,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-appledev,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-applemail,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-applenews,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-icloud,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
+  r.push("RULE-SET,bm-tiktok,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-instagram,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-facebook,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-whatsapp,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-twitter,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-discord,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-reddit,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-github,🌐 海外应用 [场景]");
+  r.push("RULE-SET,bm-twitch,🌐 海外应用 [场景]");
 
   config.rules=r.concat(["MATCH,🚀 漏网之鱼 [自选]"]);
   config.mode="rule";

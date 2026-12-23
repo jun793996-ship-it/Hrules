@@ -67,12 +67,12 @@ proxy-groups:
   - DIRECT
   include-all-proxies: true
 rule-providers:
-  hrules-private-direct:
+  bm-lan:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/private_direct.yaml
-    path: ./providers/private_direct.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.yaml
+    path: ./providers/bm-lan.yaml
     interval: 21600
   hrules-network-test:
     type: http
@@ -81,26 +81,75 @@ rule-providers:
     url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/network_test.yaml
     path: ./providers/network_test.yaml
     interval: 21600
-  hrules-sensitive-ai:
+  bm-openai:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/sensitive_ai.yaml
-    path: ./providers/sensitive_ai.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OpenAI/OpenAI.yaml
+    path: ./providers/bm-openai.yaml
     interval: 21600
-  hrules-general-ai:
+  bm-claude:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/general_ai.yaml
-    path: ./providers/general_ai.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Claude/Claude.yaml
+    path: ./providers/bm-claude.yaml
     interval: 21600
-  hrules-crypto-account:
+  bm-anthropic:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/crypto_account.yaml
-    path: ./providers/crypto_account.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Anthropic/Anthropic.yaml
+    path: ./providers/bm-anthropic.yaml
+    interval: 21600
+  bm-gemini:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Gemini/Gemini.yaml
+    path: ./providers/bm-gemini.yaml
+    interval: 21600
+  bm-bardai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/BardAI/BardAI.yaml
+    path: ./providers/bm-bardai.yaml
+    interval: 21600
+  bm-copilot:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Copilot/Copilot.yaml
+    path: ./providers/bm-copilot.yaml
+    interval: 21600
+  bm-cryptocurrency:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Cryptocurrency/Cryptocurrency.yaml
+    path: ./providers/bm-cryptocurrency.yaml
+    interval: 21600
+  bm-crypto:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Crypto/Crypto.yaml
+    path: ./providers/bm-crypto.yaml
+    interval: 21600
+  bm-binance:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Binance/Binance.yaml
+    path: ./providers/bm-binance.yaml
+    interval: 21600
+  bm-okx:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/OKX/OKX.yaml
+    path: ./providers/bm-okx.yaml
     interval: 21600
   hrules-us-banking-account:
     type: http
@@ -116,26 +165,82 @@ rule-providers:
     url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/brokerage_account.yaml
     path: ./providers/brokerage_account.yaml
     interval: 21600
-  hrules-financial-account:
+  bm-paypal:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/financial_account.yaml
-    path: ./providers/financial_account.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PayPal/PayPal.yaml
+    path: ./providers/bm-paypal.yaml
     interval: 21600
-  hrules-streaming-media:
+  bm-stripe:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/streaming_media.yaml
-    path: ./providers/streaming_media.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Stripe/Stripe.yaml
+    path: ./providers/bm-stripe.yaml
     interval: 21600
-  hrules-youtube-media:
+  bm-netflix:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/youtube_media.yaml
-    path: ./providers/youtube_media.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Netflix/Netflix.yaml
+    path: ./providers/bm-netflix.yaml
+    interval: 21600
+  bm-disney:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Disney/Disney.yaml
+    path: ./providers/bm-disney.yaml
+    interval: 21600
+  bm-primevideo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/PrimeVideo/PrimeVideo.yaml
+    path: ./providers/bm-primevideo.yaml
+    interval: 21600
+  bm-amazonprimevideo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AmazonPrimeVideo/AmazonPrimeVideo.yaml
+    path: ./providers/bm-amazonprimevideo.yaml
+    interval: 21600
+  bm-spotify:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Spotify/Spotify.yaml
+    path: ./providers/bm-spotify.yaml
+    interval: 21600
+  bm-hbo:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/HBO/HBO.yaml
+    path: ./providers/bm-hbo.yaml
+    interval: 21600
+  bm-hulu:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Hulu/Hulu.yaml
+    path: ./providers/bm-hulu.yaml
+    interval: 21600
+  bm-youtube:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTube/YouTube.yaml
+    path: ./providers/bm-youtube.yaml
+    interval: 21600
+  bm-youtubemusic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/YouTubeMusic/YouTubeMusic.yaml
+    path: ./providers/bm-youtubemusic.yaml
     interval: 21600
   hrules-google-play:
     type: http
@@ -144,33 +249,194 @@ rule-providers:
     url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/google_play.yaml
     path: ./providers/google_play.yaml
     interval: 21600
-  hrules-google:
+  bm-google:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/google.yaml
-    path: ./providers/google.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Google/Google.yaml
+    path: ./providers/bm-google.yaml
     interval: 21600
-  hrules-telegram:
+  bm-googledrive:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/telegram.yaml
-    path: ./providers/telegram.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleDrive/GoogleDrive.yaml
+    path: ./providers/bm-googledrive.yaml
     interval: 21600
-  hrules-mainstream-proxy:
+  bm-googleearth:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/mainstream_proxy.yaml
-    path: ./providers/mainstream_proxy.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleEarth/GoogleEarth.yaml
+    path: ./providers/bm-googleearth.yaml
     interval: 21600
-  hrules-apple-global:
+  bm-googlefcm:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/apple_global.yaml
-    path: ./providers/apple_global.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleFCM/GoogleFCM.yaml
+    path: ./providers/bm-googlefcm.yaml
+    interval: 21600
+  bm-googlesearch:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleSearch/GoogleSearch.yaml
+    path: ./providers/bm-googlesearch.yaml
+    interval: 21600
+  bm-googlevoice:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GoogleVoice/GoogleVoice.yaml
+    path: ./providers/bm-googlevoice.yaml
+    interval: 21600
+  bm-telegram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Telegram/Telegram.yaml
+    path: ./providers/bm-telegram.yaml
+    interval: 21600
+  bm-telegramnl:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TelegramNL/TelegramNL.yaml
+    path: ./providers/bm-telegramnl.yaml
+    interval: 21600
+  bm-telegramsg:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TelegramSG/TelegramSG.yaml
+    path: ./providers/bm-telegramsg.yaml
+    interval: 21600
+  bm-telegramus:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TelegramUS/TelegramUS.yaml
+    path: ./providers/bm-telegramus.yaml
+    interval: 21600
+  bm-tiktok:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/TikTok/TikTok.yaml
+    path: ./providers/bm-tiktok.yaml
+    interval: 21600
+  bm-instagram:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Instagram/Instagram.yaml
+    path: ./providers/bm-instagram.yaml
+    interval: 21600
+  bm-facebook:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Facebook/Facebook.yaml
+    path: ./providers/bm-facebook.yaml
+    interval: 21600
+  bm-whatsapp:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Whatsapp/Whatsapp.yaml
+    path: ./providers/bm-whatsapp.yaml
+    interval: 21600
+  bm-twitter:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitter/Twitter.yaml
+    path: ./providers/bm-twitter.yaml
+    interval: 21600
+  bm-discord:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Discord/Discord.yaml
+    path: ./providers/bm-discord.yaml
+    interval: 21600
+  bm-reddit:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Reddit/Reddit.yaml
+    path: ./providers/bm-reddit.yaml
+    interval: 21600
+  bm-github:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.yaml
+    path: ./providers/bm-github.yaml
+    interval: 21600
+  bm-twitch:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Twitch/Twitch.yaml
+    path: ./providers/bm-twitch.yaml
+    interval: 21600
+  bm-apple:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Apple/Apple.yaml
+    path: ./providers/bm-apple.yaml
+    interval: 21600
+  bm-applemedia:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMedia/AppleMedia.yaml
+    path: ./providers/bm-applemedia.yaml
+    interval: 21600
+  bm-applemusic:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMusic/AppleMusic.yaml
+    path: ./providers/bm-applemusic.yaml
+    interval: 21600
+  bm-appletv:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleTV/AppleTV.yaml
+    path: ./providers/bm-appletv.yaml
+    interval: 21600
+  bm-appledev:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleDev/AppleDev.yaml
+    path: ./providers/bm-appledev.yaml
+    interval: 21600
+  bm-applemail:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleMail/AppleMail.yaml
+    path: ./providers/bm-applemail.yaml
+    interval: 21600
+  bm-applenews:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleNews/AppleNews.yaml
+    path: ./providers/bm-applenews.yaml
+    interval: 21600
+  bm-icloud:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloud/iCloud.yaml
+    path: ./providers/bm-icloud.yaml
     interval: 21600
   hrules-apple-intelligence-route:
     type: http
@@ -179,45 +445,83 @@ rule-providers:
     url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/apple_intelligence_route.yaml
     path: ./providers/apple_intelligence_route.yaml
     interval: 21600
-  hrules-apple-private-relay-route:
+  bm-icloudprivaterelay:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/apple_private_relay_route.yaml
-    path: ./providers/apple_private_relay_route.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/iCloudPrivateRelay/iCloudPrivateRelay.yaml
+    path: ./providers/bm-icloudprivaterelay.yaml
     interval: 21600
-  hrules-cn-direct:
+  bm-appleproxy:
     type: http
     behavior: classical
     format: yaml
-    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/cn_direct.yaml
-    path: ./providers/cn_direct.yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/AppleProxy/AppleProxy.yaml
+    path: ./providers/bm-appleproxy.yaml
     interval: 21600
-  hrules-cn-ip:
+  bm-chinamax-classical-no-resolve:
     type: http
-    behavior: ipcidr
-    format: mrs
-    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.mrs
-    path: ./providers/hrules-cn-ip.mrs
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/ChinaMax/ChinaMax_Classical_No_Resolve.yaml
+    path: ./providers/bm-chinamax-classical-no-resolve.yaml
     interval: 21600
 rules:
-- RULE-SET,hrules-private-direct,DIRECT,no-resolve
-- RULE-SET,hrules-cn-direct,DIRECT
+- RULE-SET,bm-lan,DIRECT,no-resolve
+- RULE-SET,bm-chinamax-classical-no-resolve,DIRECT
 - RULE-SET,hrules-network-test,🤖 AI 服务 [场景]
-- RULE-SET,hrules-sensitive-ai,🤖 AI 服务 [场景]
-- RULE-SET,hrules-general-ai,🤖 AI 服务 [场景]
+- RULE-SET,bm-openai,🤖 AI 服务 [场景]
+- RULE-SET,bm-claude,🤖 AI 服务 [场景]
+- RULE-SET,bm-anthropic,🤖 AI 服务 [场景]
+- RULE-SET,bm-gemini,🤖 AI 服务 [场景]
+- RULE-SET,bm-bardai,🤖 AI 服务 [场景]
+- RULE-SET,bm-copilot,🤖 AI 服务 [场景]
 - RULE-SET,hrules-apple-intelligence-route,🤖 AI 服务 [场景]
-- RULE-SET,hrules-crypto-account,💰 虚拟货币 [场景]
+- RULE-SET,bm-cryptocurrency,💰 虚拟货币 [场景]
+- RULE-SET,bm-crypto,💰 虚拟货币 [场景]
+- RULE-SET,bm-binance,💰 虚拟货币 [场景]
+- RULE-SET,bm-okx,💰 虚拟货币 [场景]
 - RULE-SET,hrules-us-banking-account,🏦 银行服务 [场景]
 - RULE-SET,hrules-brokerage-account,📈 证券 / 券商 [场景]
-- RULE-SET,hrules-financial-account,💳 支付 / 跨境金融 [场景]
-- RULE-SET,hrules-streaming-media,📺 流媒体 [场景]
-- RULE-SET,hrules-youtube-media,🌐 海外应用 [场景]
+- RULE-SET,bm-paypal,💳 支付 / 跨境金融 [场景]
+- RULE-SET,bm-stripe,💳 支付 / 跨境金融 [场景]
+- RULE-SET,bm-netflix,📺 流媒体 [场景]
+- RULE-SET,bm-disney,📺 流媒体 [场景]
+- RULE-SET,bm-primevideo,📺 流媒体 [场景]
+- RULE-SET,bm-amazonprimevideo,📺 流媒体 [场景]
+- RULE-SET,bm-spotify,📺 流媒体 [场景]
+- RULE-SET,bm-hbo,📺 流媒体 [场景]
+- RULE-SET,bm-hulu,📺 流媒体 [场景]
+- RULE-SET,bm-youtube,🌐 海外应用 [场景]
+- RULE-SET,bm-youtubemusic,🌐 海外应用 [场景]
 - RULE-SET,hrules-google-play,🌐 海外应用 [场景]
-- RULE-SET,hrules-google,🌐 海外应用 [场景]
-- RULE-SET,hrules-telegram,🌐 海外应用 [场景],no-resolve
-- RULE-SET,hrules-apple-private-relay-route,🍎 Apple / iCloud [场景]
-- RULE-SET,hrules-apple-global,🍎 Apple / iCloud [场景]
-- RULE-SET,hrules-mainstream-proxy,🌐 海外应用 [场景]
-- RULE-SET,hrules-cn-ip,DIRECT,no-resolve
+- RULE-SET,bm-google,🌐 海外应用 [场景]
+- RULE-SET,bm-googledrive,🌐 海外应用 [场景]
+- RULE-SET,bm-googleearth,🌐 海外应用 [场景]
+- RULE-SET,bm-googlefcm,🌐 海外应用 [场景]
+- RULE-SET,bm-googlesearch,🌐 海外应用 [场景]
+- RULE-SET,bm-googlevoice,🌐 海外应用 [场景]
+- RULE-SET,bm-telegram,🌐 海外应用 [场景],no-resolve
+- RULE-SET,bm-telegramnl,🌐 海外应用 [场景],no-resolve
+- RULE-SET,bm-telegramsg,🌐 海外应用 [场景],no-resolve
+- RULE-SET,bm-telegramus,🌐 海外应用 [场景],no-resolve
+- RULE-SET,bm-icloudprivaterelay,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-appleproxy,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-apple,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-applemedia,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-applemusic,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-appletv,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-appledev,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-applemail,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-applenews,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-icloud,🍎 Apple / iCloud [场景]
+- RULE-SET,bm-tiktok,🌐 海外应用 [场景]
+- RULE-SET,bm-instagram,🌐 海外应用 [场景]
+- RULE-SET,bm-facebook,🌐 海外应用 [场景]
+- RULE-SET,bm-whatsapp,🌐 海外应用 [场景]
+- RULE-SET,bm-twitter,🌐 海外应用 [场景]
+- RULE-SET,bm-discord,🌐 海外应用 [场景]
+- RULE-SET,bm-reddit,🌐 海外应用 [场景]
+- RULE-SET,bm-github,🌐 海外应用 [场景]
+- RULE-SET,bm-twitch,🌐 海外应用 [场景]
 - MATCH,🚀 漏网之鱼 [自选]
