@@ -8,10 +8,15 @@ payload:
 - DOMAIN-SUFFIX,binance.us
 - DOMAIN-SUFFIX,binance.vision
 - DOMAIN-SUFFIX,binanceapi.com
+- DOMAIN-SUFFIX,binancecnt.com
+- DOMAIN-SUFFIX,binancefuture.com
 - DOMAIN-SUFFIX,bitfinex.com
 - DOMAIN-SUFFIX,bitget.com
 - DOMAIN-SUFFIX,bitstamp.net
+- DOMAIN-SUFFIX,bnappzh.co
 - DOMAIN-SUFFIX,bnbstatic.com
+- DOMAIN-SUFFIX,bnbzh.ac
+- DOMAIN-SUFFIX,bntrace.com
 - DOMAIN-SUFFIX,bscdnweb.com
 - DOMAIN-SUFFIX,byapis.com
 - DOMAIN-SUFFIX,bybit-global.com
@@ -52,6 +57,7 @@ payload:
 - DOMAIN-SUFFIX,onekey.so
 - DOMAIN-SUFFIX,phantom.app
 - DOMAIN-SUFFIX,phantom.com
+- DOMAIN-SUFFIX,saasexch.cc
 - DOMAIN-SUFFIX,saasexch.co
 - DOMAIN-SUFFIX,saasexch.com
 - DOMAIN-SUFFIX,saasexch.io
