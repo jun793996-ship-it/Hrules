@@ -60,6 +60,7 @@ LABELS = {
     "streaming_media": "流媒体",
     "youtube_media": "YouTube",
     "google_play": "Google Play",
+    "google": "Google",
     "telegram": "Telegram",
     "apple_private_relay_route": "Apple Private Relay",
     "apple_global": "Apple / iCloud 国际",

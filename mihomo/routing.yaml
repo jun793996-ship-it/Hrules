@@ -97,6 +97,13 @@ rule-providers:
     url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/google_play.yaml
     path: ./providers/google_play.yaml
     interval: 21600
+  hrules-google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/google.yaml
+    path: ./providers/google.yaml
+    interval: 21600
   hrules-telegram:
     type: http
     behavior: classical
@@ -160,6 +167,7 @@ rules:
 - RULE-SET,hrules-streaming-media,📺 流媒体 [场景]
 - RULE-SET,hrules-youtube-media,🌐 海外应用 [场景]
 - RULE-SET,hrules-google-play,🌐 海外应用 [场景]
+- RULE-SET,hrules-google,🌐 海外应用 [场景]
 - RULE-SET,hrules-telegram,🌐 海外应用 [场景],no-resolve
 - RULE-SET,hrules-apple-private-relay-route,🌐 海外应用 [场景]
 - RULE-SET,hrules-apple-global,🌐 海外应用 [场景]

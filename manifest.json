@@ -9,14 +9,14 @@
   "artifacts": [
     {
       "path": "mihomo/editions/hrules-standard.js",
-      "sha256": "cce81736640a3912858d47708eac6a9334f2058b8ce6f5be4ebe916aa3449353",
+      "sha256": "031ca491197864b67682e9d5f64a4365b8f82fa82c914f432f19cb4879259509",
       "client": "mihomo",
       "format": "global-extension-script",
       "edition": "standard"
     },
     {
       "path": "mihomo/editions/hrules-strict.js",
-      "sha256": "f9aace2d811d10a58708d3edb8faf63ccf22d669d1335fe4b3bc57bdb745506d",
+      "sha256": "7f3e28752d0a86534418fd92c8af47d4384f8336341bffd47e6bb5105a5d38a5",
       "client": "mihomo",
       "format": "global-extension-script",
       "edition": "strict"
@@ -346,6 +346,14 @@
       "client": "mihomo",
       "format": "rule-provider/classical",
       "entries": 11
+    },
+    {
+      "path": "mihomo/rules/google.yaml",
+      "sha256": "7afce9d8044ebd42d753620d0a7a4153d8c320e5c823a108c665347c093d320c",
+      "module": "google",
+      "client": "mihomo",
+      "format": "rule-provider/classical",
+      "entries": 751
     },
     {
       "path": "mihomo/rules/grok.yaml",
@@ -934,6 +942,17 @@
       ]
     },
     {
+      "path": "mihomo/scenes/google.yaml",
+      "sha256": "7afce9d8044ebd42d753620d0a7a4153d8c320e5c823a108c665347c093d320c",
+      "scene": "google",
+      "client": "mihomo",
+      "format": "rule-provider/classical",
+      "entries": 751,
+      "modules": [
+        "google"
+      ]
+    },
+    {
       "path": "mihomo/scenes/google_play.yaml",
       "sha256": "47bd4725b6e0cac66fc1a8e244be5188c85c85af33d1accc1ae5674496c704e9",
       "scene": "google_play",
@@ -1062,20 +1081,20 @@
     },
     {
       "path": "mihomo/routing.yaml",
-      "sha256": "9d7116790171d64c31c87e073b0d57210f09694a938121a6d554272d94eec8b9",
+      "sha256": "14872214e3a0de75664bede567cbb9c1952f4ac630a921b3f3a8aba976e97be4",
       "client": "mihomo",
       "format": "routing-layer",
       "entries": 18
     },
     {
       "path": "mihomo/adapters/clash-verge-rev/hrules-global.js",
-      "sha256": "54ad9149c3743c7a6f575fcad27df4ef4e6d40fda036d010a2bef12268feed5e",
+      "sha256": "705b2e81565e8145544feb03173b91cae01dbc69952577d3f08979092df5591f",
       "client": "mihomo",
       "format": "clash-verge-rev-global-adapter"
     },
     {
       "path": "mihomo/hosts/3x-ui.yaml",
-      "sha256": "be9df9cee6d1d93597eb56b398daebed7ec15b2ac3f59753975b6f723cb62691",
+      "sha256": "5a8a61deb3af369d886df2c9512b52416075bdb0e54276f6f1aa7182e8746af7",
       "client": "mihomo",
       "format": "host-routing-layer",
       "host": "3x-ui",
@@ -1083,7 +1102,7 @@
     },
     {
       "path": "mihomo/hosts/3x-ui/hrules-standard.yaml",
-      "sha256": "be9df9cee6d1d93597eb56b398daebed7ec15b2ac3f59753975b6f723cb62691",
+      "sha256": "5a8a61deb3af369d886df2c9512b52416075bdb0e54276f6f1aa7182e8746af7",
       "client": "mihomo",
       "format": "host-routing-layer-edition",
       "host": "3x-ui",
@@ -1092,7 +1111,7 @@
     },
     {
       "path": "mihomo/hosts/3x-ui/hrules-strict.yaml",
-      "sha256": "235b9d3e35f582b1da4155cf73bbc3ac786517fecae2dce8c573cd07fd39b156",
+      "sha256": "5d8b1ec882bc6bd262aae33365db0d2b867ec0e2f8ed5c6728b0dc62a42d3a8c",
       "client": "mihomo",
       "format": "host-routing-layer-edition",
       "host": "3x-ui",
@@ -1101,7 +1120,7 @@
     },
     {
       "path": "shadowrocket/hrules.conf",
-      "sha256": "c378ff4c532ddf1a1a0eeb317deb5be9d826941a8e53d950d2e63f853767a1ee",
+      "sha256": "6cdf4be0313e62942c71ab7d27af762125aafecd78f6ab7919a543aed1729470",
       "client": "shadowrocket",
       "format": "complete-config",
       "entries": 7085,
@@ -1109,7 +1128,7 @@
     },
     {
       "path": "v2rayn/hrules.json",
-      "sha256": "b5912db6ce1af0684f21d35a2b8372d0f7aa9da073617a54d06cb8fe7121b83e",
+      "sha256": "de0dc888f88750763e83a8dbb3ed7411c197258a70389ac0076f14ecf68db992",
       "client": "v2rayn",
       "format": "routing-ruleset",
       "entries": 20,
