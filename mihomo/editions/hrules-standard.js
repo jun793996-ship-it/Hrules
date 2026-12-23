@@ -15,7 +15,7 @@ function main(config) {
     scene_granularity: "fine", sensitive_exit_policy: "manual_region_or_node"
   };
   const fine = editionSpec.scene_granularity === "fine" || edition === "strict";
-  const providerBase = "https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes";
+  const providerBase = "https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes";
 
   const rawNodeNames = Array.isArray(config.proxies)
     ? config.proxies.filter(p => p && p.type !== "direct" && p.name !== "DIRECT")
@@ -147,7 +147,7 @@ function main(config) {
     ["hrules-sensitive-ai","sensitive_ai"],["hrules-crypto-account","crypto_account"],
     ["hrules-us-banking-account","us_banking_account"],["hrules-brokerage-account","brokerage_account"],
     ["hrules-financial-account","financial_account"],["hrules-telegram","telegram"],
-    ["hrules-general-ai","general_ai"],["hrules-youtube-media","youtube_media"],
+    ["hrules-general-ai","general_ai"],["hrules-youtube-media","youtube_media"],["hrules-google-play","google_play"],
     ["hrules-streaming-media","streaming_media"],["hrules-mainstream-proxy","mainstream_proxy"],
     ["hrules-apple-global","apple_global"],["hrules-apple-intelligence-route","apple_intelligence_route"],
     ["hrules-apple-private-relay-route","apple_private_relay_route"],["hrules-cn-direct","cn_direct"]
@@ -190,6 +190,7 @@ function main(config) {
   }
   r.push("RULE-SET,hrules-streaming-media,📺 流媒体 [场景]");
   r.push("RULE-SET,hrules-youtube-media,🌐 海外应用 [场景]");
+  r.push("RULE-SET,hrules-google-play,🌐 海外应用 [场景]");
   r.push("RULE-SET,hrules-telegram,🌐 海外应用 [场景],no-resolve");
   r.push("RULE-SET,hrules-apple-private-relay-route,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));
   r.push("RULE-SET,hrules-apple-global,"+(fine ? "🍎 Apple / iCloud [场景]" : "🌐 海外应用 [场景]"));

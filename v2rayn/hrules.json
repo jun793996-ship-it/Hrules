@@ -7006,6 +7006,23 @@
     ]
   },
   {
+    "remarks": "Hrules·Google Play",
+    "outboundTag": "proxy",
+    "domain": [
+      "full:play.google.com",
+      "full:play.googleapis.com",
+      "full:play-fe.googleapis.com",
+      "full:play-lh.googleusercontent.com",
+      "full:play-games.googleusercontent.com",
+      "full:android.clients.google.com",
+      "domain:googleplay.com",
+      "domain:xn--ngstr-lra8j.com",
+      "domain:gvt1.com",
+      "domain:gvt2.com",
+      "domain:gvt3.com"
+    ]
+  },
+  {
     "remarks": "Hrules·Telegram",
     "outboundTag": "proxy",
     "domain": [

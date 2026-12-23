@@ -59,6 +59,7 @@ LABELS = {
     "financial_account": "支付 / 跨境金融",
     "streaming_media": "流媒体",
     "youtube_media": "YouTube",
+    "google_play": "Google Play",
     "telegram": "Telegram",
     "apple_private_relay_route": "Apple Private Relay",
     "apple_global": "Apple / iCloud 国际",
