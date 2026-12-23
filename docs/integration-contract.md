@@ -35,7 +35,7 @@
 
 公共 scene provider 路径：
 
-\`https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/scenes/<scene_id>.yaml\`
+\`https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/scenes/<scene_id>.yaml\`
 
 ## 3. 集成模式
 

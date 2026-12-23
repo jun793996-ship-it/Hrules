@@ -28,7 +28,7 @@ v0.1 的所有代理规则都走 `proxy`（当前选中的节点）。v0.2 让 A
 ### 规则集地址
 
 ```text
-https://raw.githubusercontent.com/hcloudlab/Hrules/main/v2rayn/hrules.json
+https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/v2rayn/hrules.json
 ```
 
 ### 步骤

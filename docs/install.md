@@ -34,8 +34,8 @@ Shadowrocket v0.1 使用单一完整远程配置，不跟随 Mihomo 的标准版
 
 3X-UI 使用版本化 Remote Routing：
 
-- 标准版：`https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/hosts/3x-ui/hrules-standard.yaml`
-- 精细版：`https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/hosts/3x-ui/hrules-strict.yaml`
+- 标准版：`https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/hosts/3x-ui/hrules-standard.yaml`
+- 精细版：`https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/hosts/3x-ui/hrules-strict.yaml`
 
 精细版沿用 `strict` 文件名仅用于兼容既有 Raw URL。
 

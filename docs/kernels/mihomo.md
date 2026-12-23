@@ -53,8 +53,8 @@ Hrules 公共 Mihomo 产品分为 **标准版 / 精细版**。两者使用同一
 
 | 版 本 | Raw JS |
 | --- | --- |
-| 🟢 标准版 | [打开 Standard Raw JS](https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/editions/hrules-standard.js) |
-| 🔵 精细版 | [打开 Fine-grained Raw JS](https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/editions/hrules-strict.js) |
+| 🟢 标准版 | [打开 Standard Raw JS](https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/editions/hrules-standard.js) |
+| 🔵 精细版 | [打开 Fine-grained Raw JS](https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/editions/hrules-strict.js) |
 
 ### 2. 在 Clash Verge Rev 中添加
 
@@ -76,11 +76,11 @@ Hrules 公共 Mihomo 产品分为 **标准版 / 精细版**。两者使用同一
  
 🟢 标准版 
 ```text
-https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/hosts/3x-ui/hrules-standard.yaml
+https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/hosts/3x-ui/hrules-standard.yaml
 ``` 
 🔵 精细版 
 ```text
-https://raw.githubusercontent.com/hcloudlab/Hrules/main/mihomo/hosts/3x-ui/hrules-strict.yaml
+https://raw.githubusercontent.com/jun793996-ship-it/Hrules/main/mihomo/hosts/3x-ui/hrules-strict.yaml
 ``` 
 
 ### 2. 接入说明
