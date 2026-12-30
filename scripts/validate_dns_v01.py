@@ -98,6 +98,25 @@ std_dns_block = standard_js[start:end]
 if std_dns_block and std_dns_block not in strict_js:
     errors.append("strict: edition DNS block drifted from standard")
 
+# 3x-ui Remote Routing hosts carry the same DNS block. 3x-ui only merges the
+# `dns` key when the panel's "DNS from remote rules" switch (subClashRemoteDNS)
+# is on — see docs/dns.md.
+for p in (
+    ROOT / "mihomo" / "hosts" / "3x-ui" / "hrules-standard.yaml",
+    ROOT / "mihomo" / "hosts" / "3x-ui" / "hrules-strict.yaml",
+    ROOT / "mihomo" / "hosts" / "3x-ui.yaml",
+):
+    text = p.read_text(encoding="utf-8")
+    head = text.split("proxy-groups:", 1)[0]
+    if "dns:" not in head:
+        errors.append(f"{p.name}: 3x-ui host is missing the dns block")
+    for token in YAML_COMMON:
+        if token not in head:
+            errors.append(f"{p.name}: 3x-ui host missing DNS token {token}")
+    for token in FORBIDDEN_ALL:
+        if token in head:
+            errors.append(f"{p.name}: 3x-ui host forbidden DNS token {token}")
+
 if errors:
     print("\n".join(errors), file=sys.stderr)
     raise SystemExit(1)

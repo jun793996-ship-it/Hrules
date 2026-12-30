@@ -18,6 +18,13 @@ Mihomo 的两个 edition 脚本（`mihomo/editions/hrules-standard.js`、`hrules
 
 > 说明：`respect-rules: true` 依赖 `proxy-server-nameserver` 能独立解析节点域名（不走代理，否则会循环）；如果节点域名只能用国内 DNS 解析，请保留 `proxy-server-nameserver` 中的 `https://223.5.5.5/dns-query`。
 
+## 3X-UI Remote Routing
+
+3X-UI 的 `mihomo/hosts/3x-ui/hrules-standard.yaml`、`mihomo/hosts/3x-ui/hrules-strict.yaml`（以及旧路径 `mihomo/hosts/3x-ui.yaml`）在文件顶部带有上面这套 `dns:` 基线。
+
+> 3X-UI 只有在面板里打开 **DNS from remote rules**（`subClashRemoteDNS`）开关时，才会把远程 YAML 里的 `dns` / `sniffer` 合并进最终订阅；开关关闭时 `dns` 键会被静默忽略，客户端仍用默认 DNS，容易泄露。
+> 位置：**Settings → Subscription → Clash / Mihomo → DNS from remote rules**。
+
 ## Shadowrocket v0.1
 
 Shadowrocket 与 Mihomo 的交付方式不同。Hrules 的 Shadowrocket v0.1 是完整远程配置，因此包含客户端运行所需的 DNS 基线：
