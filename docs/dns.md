@@ -2,11 +2,21 @@
 
 DNS 与代理路由是两个不同层面：路由规则决定请求最终进入 DIRECT、代理或具体场景；DNS 决定域名通过什么解析路径得到地址。
 
-## 当前边界
+## Mihomo 客户端 DNS 基线（防 DNS 泄露）
 
-Hrules 当前**不会**向 Mihomo 主配置注入 `dns:`、nameserver 或 DNS 路由设置。DNS / TUN / 端口等运行时配置继续由客户端或 Host 配置负责。
+Mihomo 的两个 edition 脚本（`mihomo/editions/hrules-standard.js`、`hrules-strict.js`）和 Clash Verge Rev 全局脚本都会写入 `config["dns"]`，基线如下：
 
-因此，对于 Mihomo，本页是使用与排查指导，不代表安装 Hrules 后 DNS 已被自动修改。
+- `enhanced-mode: fake-ip`，`fake-ip-range: 198.18.0.1/16`，`ipv6: false`
+- `respect-rules: true` —— DNS 查询也按路由规则走代理链，不再由本机直连解析
+- `nameserver: https://1.1.1.1/dns-query, https://dns.google/dns-query` —— 主解析只使用加密 DoH
+- `default-nameserver: 223.5.5.5, 119.29.29.29` —— 仅作引导
+- `proxy-server-nameserver: https://223.5.5.5/dns-query, https://1.1.1.1/dns-query, https://8.8.8.8/dns-query` —— 仅用于解析节点域名
+- `direct-nameserver: 223.5.5.5, 119.29.29.29`，`direct-nameserver-follow-policy: false` —— 直连（大陆）流量的解析
+
+国内 DNS 只出现在引导 / 直连命名空间中：主 `nameserver` 不再使用明文国内 DNS，`respect-rules: true` 保证代理流量的域名解析跟着代理出去。
+这样在 bash.ws / bufanche.com 的 DNS 泄露测试里，看到的是海外解析器（Google / Cloudflare），而不是电信 / 阿里 / 腾讯的 DNS。
+
+> 说明：`respect-rules: true` 依赖 `proxy-server-nameserver` 能独立解析节点域名（不走代理，否则会循环）；如果节点域名只能用国内 DNS 解析，请保留 `proxy-server-nameserver` 中的 `https://223.5.5.5/dns-query`。
 
 ## Shadowrocket v0.1
 

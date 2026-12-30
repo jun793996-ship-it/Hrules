@@ -9,28 +9,28 @@
   "artifacts": [
     {
       "path": "mihomo/editions/hrules-standard.js",
-      "sha256": "031ca491197864b67682e9d5f64a4365b8f82fa82c914f432f19cb4879259509",
+      "sha256": "d0966554142d4af22a31ed40f57ba9e673f30843837a9e46d14ee60116caa5c8",
       "client": "mihomo",
       "format": "global-extension-script",
       "edition": "standard"
     },
     {
       "path": "mihomo/editions/hrules-strict.js",
-      "sha256": "7f3e28752d0a86534418fd92c8af47d4384f8336341bffd47e6bb5105a5d38a5",
+      "sha256": "4c0f35d347397689fe22457dc799f5f8fa0b19d81a20c6b0e60eb67055edf3e7",
       "client": "mihomo",
       "format": "global-extension-script",
       "edition": "strict"
     },
     {
       "path": "mihomo/dns/hrules-standard.yaml",
-      "sha256": "19a364ea744d1f162489e3429c56b5eb793740ebb4f7235824c9dcada5ec3f89",
+      "sha256": "f11a3b4f4f44e6017053412fed8811cfbebd99ec56a2bcbb287beb8fe0cfdfe4",
       "client": "mihomo",
       "format": "dns-runtime",
       "edition": "standard"
     },
     {
       "path": "mihomo/dns/hrules-strict.yaml",
-      "sha256": "181eb6f444126db1bcd794cd828c55443787e04c1efcf55c88c1a01dbf4bf5a7",
+      "sha256": "f11a3b4f4f44e6017053412fed8811cfbebd99ec56a2bcbb287beb8fe0cfdfe4",
       "client": "mihomo",
       "format": "dns-runtime",
       "edition": "strict"
@@ -1081,20 +1081,20 @@
     },
     {
       "path": "mihomo/routing.yaml",
-      "sha256": "14872214e3a0de75664bede567cbb9c1952f4ac630a921b3f3a8aba976e97be4",
+      "sha256": "8d181f57a2019e1eb947b47f7b4ad8c10687909c27539c413c6dfc072a106379",
       "client": "mihomo",
       "format": "routing-layer",
       "entries": 18
     },
     {
       "path": "mihomo/adapters/clash-verge-rev/hrules-global.js",
-      "sha256": "705b2e81565e8145544feb03173b91cae01dbc69952577d3f08979092df5591f",
+      "sha256": "4af263de1b3be8f013a5e7a7e8648af6a4d0c2f0a0a06eecbbf27c113c8659c9",
       "client": "mihomo",
       "format": "clash-verge-rev-global-adapter"
     },
     {
       "path": "mihomo/hosts/3x-ui.yaml",
-      "sha256": "5a8a61deb3af369d886df2c9512b52416075bdb0e54276f6f1aa7182e8746af7",
+      "sha256": "68c3cce83b2729897880c01c2f1760bd5e996442305ce8ff2bb206d51495974b",
       "client": "mihomo",
       "format": "host-routing-layer",
       "host": "3x-ui",
@@ -1102,7 +1102,7 @@
     },
     {
       "path": "mihomo/hosts/3x-ui/hrules-standard.yaml",
-      "sha256": "5a8a61deb3af369d886df2c9512b52416075bdb0e54276f6f1aa7182e8746af7",
+      "sha256": "68c3cce83b2729897880c01c2f1760bd5e996442305ce8ff2bb206d51495974b",
       "client": "mihomo",
       "format": "host-routing-layer-edition",
       "host": "3x-ui",
@@ -1111,7 +1111,7 @@
     },
     {
       "path": "mihomo/hosts/3x-ui/hrules-strict.yaml",
-      "sha256": "5d8b1ec882bc6bd262aae33365db0d2b867ec0e2f8ed5c6728b0dc62a42d3a8c",
+      "sha256": "66ca1ce4f4d2a189ea0b3a6d9a187d2da50cc2cd11fc919892af177abed47847",
       "client": "mihomo",
       "format": "host-routing-layer-edition",
       "host": "3x-ui",
@@ -1128,7 +1128,7 @@
     },
     {
       "path": "v2rayn/hrules.json",
-      "sha256": "de0dc888f88750763e83a8dbb3ed7411c197258a70389ac0076f14ecf68db992",
+      "sha256": "78a1f0aa9348ed8d1e71aba2b83469bf4fd666d72f9769e564c99a479fc4ff77",
       "client": "v2rayn",
       "format": "routing-ruleset",
       "entries": 20,

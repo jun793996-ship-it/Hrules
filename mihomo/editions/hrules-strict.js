@@ -123,22 +123,20 @@ function main(config) {
   groups.push(sceneGroup("🚀 漏网之鱼 [自选]",sceneCandidates.length ? sceneCandidates : exact));
   config["proxy-groups"] = groups;
 
-  config["dns"] = fine ? {
+  config["dns"] = {
+    // DNS leak hardening: route DNS through the proxy chain (respect-rules) and
+    // resolve via encrypted DoH only. Domestic resolvers stay limited to
+    // bootstrap (direct-nameserver / default-nameserver / proxy-server-nameserver).
     enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
     "fake-ip-filter-mode":"blacklist",
     "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
+    "respect-rules":true,
+    "nameserver":["https://1.1.1.1/dns-query","https://dns.google/dns-query"],
     "default-nameserver":["223.5.5.5","119.29.29.29"],
     "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
     "direct-nameserver":["223.5.5.5","119.29.29.29"],
     "direct-nameserver-follow-policy":false,
-    nameserver:["https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"]
-  } : {
-    enable:true,ipv6:false,"enhanced-mode":"fake-ip","fake-ip-range":"198.18.0.1/16",
-    "fake-ip-filter-mode":"blacklist",
-    "fake-ip-filter":["+.lan","+.local","+.home.arpa","localhost.ptlogin2.qq.com","time.*.com","ntp.*.com","+.pool.ntp.org","+.msftconnecttest.com","+.msftncsi.com"],
-    "default-nameserver":["223.5.5.5","119.29.29.29"],
-    "proxy-server-nameserver":["https://223.5.5.5/dns-query","https://1.1.1.1/dns-query","https://8.8.8.8/dns-query"],
-    nameserver:["223.5.5.5","119.29.29.29"]
+    "fallback":[]
   };
 
   const providers = Object.assign({}, config["rule-providers"] || {});
